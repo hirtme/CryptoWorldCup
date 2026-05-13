@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoWorldCup — The Official Meme Coin of the Beautiful Game</title>
+<style>
+  :root {
+    --bg:        #05051a;
+    --card:      #0d0d2e;
+    --card2:     #131340;
+    --border:    #1e1e5a;
+    --green:     #00e676;
+    --green2:    #00bfa5;
+    --purple:    #7c3aed;
+    --purple2:   #a855f7;
+    --gold:      #f0b429;
+    --gold2:     #fbbf24;
+    --red:       #ef4444;
+    --text:      #e2e8f0;
+    --muted:     #94a3b8;
+    --glow:      0 0 20px rgba(0,230,118,0.3);
+    --glow-p:    0 0 20px rgba(124,58,237,0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── ANIMATED BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(124,58,237,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,230,118,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,5,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.3px;
+  }
+  .nav-logo .ball { font-size: 1.5rem; animation: spin 6s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .nav-logo .cwc { color: var(--green); }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--purple2));
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 72px 24px 56px;
+    overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(124,58,237,0.5);
+    color: var(--purple2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+  }
+  .hero h1 .crypto { color: var(--green); text-shadow: var(--glow); }
+  .hero h1 .world { color: white; }
+  .hero h1 .cup  { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green), var(--green2));
+    color: #000;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 13px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 24px rgba(0,230,118,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,230,118,0.5); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 13px 28px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── TICKER BANNER ── */
+  .ticker-wrap {
+    position: relative;
+    z-index: 1;
+    background: rgba(0,230,118,0.06);
+    border-top: 1px solid rgba(0,230,118,0.15);
+    border-bottom: 1px solid rgba(0,230,118,0.15);
+    overflow: hidden;
+    padding: 10px 0;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 48px;
+    animation: ticker 40s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-item { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .ticker-item .flag { margin-right: 5px; }
+  .ticker-item .up { color: var(--green); }
+  .ticker-item .dn { color: var(--red); }
+
+  /* ── SECTION WRAPPER ── */
+  .section { position: relative; z-index: 1; padding: 64px 24px; max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .section-title span { color: var(--green); }
+  .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 40px; }
+  .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--green), var(--purple)); border-radius: 2px; margin: 12px 0 36px; }
+
+  /* ── HUB TOKEN CARD ── */
+  .hub-card {
+    background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(0,230,118,0.1));
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 20px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    box-shadow: 0 8px 48px rgba(124,58,237,0.2);
+  }
+  @media(max-width:700px){ .hub-card { grid-template-columns: 1fr; } }
+  .hub-token-name {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: var(--glow);
+  }
+  .hub-token-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin: 12px 0 20px; }
+  .hub-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hub-stat {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .hub-stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .hub-stat-value { font-size: 1.25rem; font-weight: 800; color: white; margin-top: 4px; }
+  .hub-stat-value.green { color: var(--green); }
+  .hub-stat-value.gold  { color: var(--gold); }
+  .burn-address {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    word-break: break-all;
+    margin-top: 14px;
+  }
+  .burn-address .label { color: var(--red); font-weight: 700; margin-bottom: 4px; font-family: inherit; }
+
+  /* ── TOKENOMICS SPLIT ── */
+  .tokenomics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  @media(max-width:600px){ .tokenomics-grid { grid-template-columns: 1fr; } }
+  .toke-card {
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .toke-card.burn {
+    background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05));
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+  .toke-card.prize {
+    background: linear-gradient(135deg, rgba(0,230,118,0.15), rgba(0,230,118,0.05));
+    border: 1px solid rgba(0,230,118,0.3);
+  }
+  .toke-pct { font-size: 3.5rem; font-weight: 900; line-height: 1; }
+  .toke-card.burn .toke-pct  { color: var(--red); }
+  .toke-card.prize .toke-pct { color: var(--green); }
+  .toke-title { font-size: 1.1rem; font-weight: 700; margin: 8px 0 6px; }
+  .toke-desc  { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+  /* ── PRIZE PYRAMID ── */
+  .prize-pyramid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .prize-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 100px 100px;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .prize-row:hover { border-color: var(--purple2); transform: translateX(4px); }
+  .prize-row.champion {
+    background: linear-gradient(135deg, rgba(240,180,41,0.2), rgba(240,180,41,0.05));
+    border-color: rgba(240,180,41,0.5);
+  }
+  .prize-round { font-weight: 700; font-size: 0.88rem; }
+  .prize-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 4px; height: 8px; overflow: hidden; }
+  .prize-bar { height: 100%; border-radius: 4px; }
+  .prize-pct-each { font-size: 0.85rem; font-weight: 700; text-align: right; }
+  .prize-total    { font-size: 0.78rem; color: var(--muted); text-align: right; }
+  .prize-teams    { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── COUNTRIES GRID ── */
+  .search-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .search-bar input {
+    flex: 1;
+    min-width: 220px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 16px;
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: var(--purple2); }
+  .search-bar input::placeholder { color: var(--muted); }
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 11px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--green); color: var(--green); background: rgba(0,230,118,0.08); }
+
+  .countries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .country-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .country-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(124,58,237,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .country-card:hover { border-color: var(--purple2); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(124,58,237,0.2); }
+  .country-card:hover::before { opacity: 1; }
+  .country-flag { font-size: 2.6rem; margin-bottom: 8px; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
+  .country-name { font-size: 0.8rem; font-weight: 700; color: white; margin-bottom: 6px; }
+  .country-token { font-size: 0.72rem; color: var(--purple2); font-weight: 600; margin-bottom: 10px; }
+  .country-mcap { font-size: 0.8rem; font-weight: 700; color: var(--green); }
+  .country-change {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  .country-change.up { background: rgba(0,230,118,0.15); color: var(--green); }
+  .country-change.dn { background: rgba(239,68,68,0.15); color: var(--red); }
+  .country-card .trade-link {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .country-card:hover .trade-link { color: var(--green); }
+
+  /* ── SCHEDULE ── */
+  .schedule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+  .match-card:hover { border-color: var(--purple2); }
+  .match-date { font-size: 0.72rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .match-team { text-align: center; flex: 1; }
+  .match-team .mflag { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+  .match-team .mname { font-size: 0.78rem; font-weight: 700; }
+  .match-vs { font-size: 0.75rem; font-weight: 800; color: var(--muted); padding: 6px 10px; background: rgba(255,255,255,0.05); border-radius: 6px; }
+  .match-venue { font-size: 0.7rem; color: var(--muted); margin-top: 10px; display: flex; align-items: center; gap: 5px; }
+
+  /* ── HOW IT WORKS ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .step-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .step-num {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--purple), var(--purple2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1rem;
+    margin-bottom: 14px;
+  }
+  .step-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; }
+  .step-desc  { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+  /* ── COUNTDOWN ── */
+  .countdown-section {
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,230,118,0.1));
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 20px;
+    padding: 40px 24px;
+    text-align: center;
+    margin: 0 24px;
+  }
+  .countdown-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--purple2); font-weight: 700; margin-bottom: 12px; }
+  .countdown-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 28px; }
+  .countdown-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .cd-unit {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 24px;
+    min-width: 90px;
+  }
+  .cd-num { font-size: 2.5rem; font-weight: 900; color: var(--green); line-height: 1; text-shadow: var(--glow); }
+  .cd-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .footer-logo { font-size: 1.5rem; font-weight: 900; margin-bottom: 12px; }
+  .footer-logo .cwc { color: var(--green); }
+  .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green); }
+  .footer-disclaimer {
+    max-width: 700px;
+    margin: 20px auto 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+
+  /* ── UTILS ── */
+  .text-center { text-align: center; }
+  .mt-20 { margin-top: 20px; }
+  .chip {
+    display: inline-block;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(124,58,237,0.4);
+    color: var(--purple2);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  /* ── SOCIAL ── */
+  .social-bar { display: flex; gap: 12px; justify-content: center; margin: 20px 0; }
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+  /* ── SECTION DIVIDERS ── */
+  .full-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-logo">
+    <span class="ball">⚽</span>
+    <span><span class="cwc">Crypto</span>WorldCup</span>
+  </div>
+  <div class="nav-links">
+    <a href="#tokens">Tokens</a>
+    <a href="#prizes">Prizes</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#how">How It Works</a>
+  </div>
+  <a href="#tokens" class="nav-cta">Trade Now →</a>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-badge">⚽ FIFA World Cup 2026 · 48 Nations · Solana</div>
+  <h1>
+    <span class="crypto">Crypto</span><span class="world">World</span><span class="cup">Cup</span>
+  </h1>
+  <p class="hero-sub">
+    48 country meme coins. Real cash prizes for token holders of advancing teams.
+    Buy, hold, and win with your nation all the way to the World Cup Final.
+  </p>
+  <div class="hero-actions">
+    <a href="#tokens" class="btn-primary">🏆 Buy Your Country</a>
+    <a href="#prizes" class="btn-secondary">View Prize Pool →</a>
+  </div>
+</section>
+
+<!-- ═══════════════ TICKER ═══════════════ -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════ COUNTDOWN ═══════════════ -->
+<div style="position:relative;z-index:1;padding:48px 24px 0;">
+  <div class="countdown-section">
+    <div class="countdown-label">⏱ World Cup Kickoff</div>
+    <div class="countdown-title">🇲🇽 Mexico vs 🇿🇦 South Africa · June 11, 2026 · SoFi Stadium</div>
+    <div class="countdown-grid" id="countdown"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ HUB TOKEN ═══════════════ -->
+<div class="section" id="hub">
+  <div class="section-title">The Hub Token: <span>$CryptoWorldCup</span></div>
+  <div class="divider"></div>
+  <div class="hub-card">
+    <div>
+      <div class="hub-token-name">$CryptoWorldCup</div>
+      <p class="hub-token-desc">
+        The central token powering the entire ecosystem. Every time a country coin is traded,
+        40% of creator fees are used to <strong style="color:var(--red)">buy &amp; burn $CryptoWorldCup</strong>,
+        reducing supply forever. The other 60% funds the cash prize pool distributed to holders
+        of advancing nation tokens throughout the tournament.
+      </p>
+      <div style="margin-top:8px;">
+        <span class="chip">Deflationary</span>
+        <span class="chip">Auto-Burn</span>
+        <span class="chip">Solana</span>
+        <span class="chip">Pump.fun</span>
+      </div>
+      <a href="#" class="btn-primary mt-20" style="display:inline-block;margin-top:18px;">Trade $CryptoWorldCup ↗</a>
+    </div>
+    <div>
+      <div class="hub-stats">
+        <div class="hub-stat">
+          <div class="hub-stat-label">Market Cap</div>
+          <div class="hub-stat-value green" id="hub-mcap">$—</div>
+        </div>
+        <div class="hub-stat">
+          <div class="hub-stat-label">24h Volume</div>
+          <div class="hub-stat-value" id="hub-vol">$—</div>
+        </div>
+        <div class="hub-stat">
+          <div class="hub-stat-label">Total Burned</div>
+          <div class="hub-stat-value gold" id="hub-burned">—</div>
+        </div>
+        <div class="hub-stat">
+          <div class="hub-stat-label">Price</div>
+          <div class="hub-stat-value" id="hub-price">$—</div>
+        </div>
+      </div>
+      <div class="burn-address">
+        <div class="label">🔥 Burn Address</div>
+        1nc1nerator11111111111111111111111111111111
+      </div>
+    </div>
+  </div>
+
+  <!-- Fee Split -->
+  <h3 style="font-size:1.1rem;font-weight:700;margin:44px 0 12px;">Creator Fee Distribution</h3>
+  <div class="tokenomics-grid">
+    <div class="toke-card burn">
+      <div class="toke-pct">40%</div>
+      <div class="toke-title">🔥 Buy &amp; Burn $CryptoWorldCup</div>
+      <div class="toke-desc">40% of all creator fees from every country coin are automatically used to purchase and permanently burn $CryptoWorldCup tokens, creating constant deflationary pressure on supply.</div>
+    </div>
+    <div class="toke-card prize">
+      <div class="toke-pct">60%</div>
+      <div class="toke-title">🏆 Cash Prize Pool</div>
+      <div class="toke-desc">60% of all creator fees flow directly into the prize pool, distributed to holders of advancing nation tokens at each round of the tournament — all the way to the World Cup champion.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ═══════════════ PRIZE BREAKDOWN ═══════════════ -->
+<div class="section" id="prizes">
+  <div class="section-title">Prize <span>Distribution</span></div>
+  <div class="section-sub">
+    Holders of qualifying nation tokens earn a share of the 60% cash prize pool at each round.
+    The further your nation advances, the bigger the reward.
+  </div>
+  <div class="divider"></div>
+
+  <div class="prize-pyramid">
+
+    <div class="prize-row">
+      <div>
+        <div class="prize-round">⚽ Group Stage</div>
+        <div class="prize-teams">32 qualifying teams</div>
+      </div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:32%;background:linear-gradient(90deg,#7c3aed,#a855f7);"></div></div>
+      <div class="prize-pct-each" style="color:#a855f7;">1% each</div>
+      <div class="prize-total">32% total</div>
+    </div>
+
+    <div class="prize-row">
+      <div>
+        <div class="prize-round">🔟 Round of 16</div>
+        <div class="prize-teams">16 advancing teams</div>
+      </div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:48%;background:linear-gradient(90deg,#7c3aed,#00e676);"></div></div>
+      <div class="prize-pct-each" style="color:#a3e635;">1.5% each</div>
+      <div class="prize-total">24% total</div>
+    </div>
+
+    <div class="prize-row">
+      <div>
+        <div class="prize-round">⚡ Quarterfinals</div>
+        <div class="prize-teams">8 teams</div>
+      </div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:56%;background:linear-gradient(90deg,#00bfa5,#00e676);"></div></div>
+      <div class="prize-pct-each" style="color:#00e676;">2% each</div>
+      <div class="prize-total">16% total</div>
+    </div>
+
+    <div class="prize-row">
+      <div>
+        <div class="prize-round">💥 Semifinals</div>
+        <div class="prize-teams">4 teams</div>
+      </div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:64%;background:linear-gradient(90deg,#00e676,#fbbf24);"></div></div>
+      <div class="prize-pct-each" style="color:#fbbf24;">3% each</div>
+      <div class="prize-total">12% total</div>
+    </div>
+
+    <div class="prize-row">
+      <div>
+        <div class="prize-round">🥈 Finalists</div>
+        <div class="prize-teams">2 finalist teams</div>
+      </div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:78%;background:linear-gradient(90deg,#fbbf24,#f97316);"></div></div>
+      <div class="prize-pct-each" style="color:#f97316;">4% each</div>
+      <div class="prize-total">8% total</div>
+    </div>
+
+    <div class="prize-row champion">
+      <div>
+        <div class="prize-round" style="color:var(--gold);font-size:1rem;">🏆 World Cup Champion</div>
+        <div class="prize-teams">1 champion nation</div>
+      </div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:100%;background:linear-gradient(90deg,#f0b429,#fbbf24,#f0b429);animation:shimmer 2s linear infinite;background-size:200%;"></div></div>
+      <div class="prize-pct-each" style="color:var(--gold);font-size:1rem;">8%</div>
+      <div class="prize-total" style="color:var(--gold);">8% total</div>
+    </div>
+
+  </div>
+
+  <style>
+    @keyframes shimmer { from{background-position:0%} to{background-position:200%} }
+  </style>
+
+  <p style="text-align:center;color:var(--muted);font-size:0.8rem;margin-top:20px;">
+    Percentages reflect share of the <strong style="color:var(--green);">60% cash prize pool</strong> per team per round.
+    Total adds to 100% of the prize pool: 32+24+16+12+8+8 = 100%.
+  </p>
+</div>
+
+<hr class="full-divider">
+
+<!-- ═══════════════ COUNTRY TOKENS ═══════════════ -->
+<div class="section" id="tokens">
+  <div class="section-title">48 Nation <span>Tokens</span></div>
+  <div class="section-sub">Pick your country. Buy the token. Cheer them to glory — and get paid when they win.</div>
+  <div class="divider"></div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="🔍  Search country or token..." oninput="filterCountries()">
+    <button class="filter-btn active" onclick="filterRegion('ALL',this)">All</button>
+    <button class="filter-btn" onclick="filterRegion('UEFA',this)">Europe</button>
+    <button class="filter-btn" onclick="filterRegion('CONMEBOL',this)">S. America</button>
+    <button class="filter-btn" onclick="filterRegion('CAF',this)">Africa</button>
+    <button class="filter-btn" onclick="filterRegion('AFC',this)">Asia</button>
+    <button class="filter-btn" onclick="filterRegion('CONCACAF',this)">N. America</button>
+  </div>
+
+  <div class="countries-grid" id="countriesGrid"></div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ═══════════════ SCHEDULE ═══════════════ -->
+<div class="section" id="schedule">
+  <div class="section-title">2026 Match <span>Schedule</span></div>
+  <div class="section-sub">Key fixtures across the USA, Canada &amp; Mexico.</div>
+  <div class="divider"></div>
+
+  <h3 style="font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--purple2);margin-bottom:16px;">Knockout Round Dates</h3>
+  <div class="schedule-grid" id="scheduleGrid"></div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+<div class="section" id="how">
+  <div class="section-title">How It <span>Works</span></div>
+  <div class="section-sub">Four simple steps to play, hold, and win.</div>
+  <div class="divider"></div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Buy a Nation Token</div>
+      <div class="step-desc">Choose one of the 48 country tokens on Pump.fun and buy any amount. Each token represents a World Cup 2026 nation.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Hold Through the Tournament</div>
+      <div class="step-desc">Your share of prize money is proportional to your token holding at the time each round concludes. The more you hold, the more you earn.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Earn at Every Round</div>
+      <div class="step-desc">As your nation advances through Group Stage → Round of 16 → Quarters → Semis → Final → Champion, your prize percentage grows at every stage.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">Collect Your Prize</div>
+      <div class="step-desc">Prize distributions are sent directly to token holder wallets after each qualifying round. No claiming needed — just hold and receive.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;">
+    <h3 style="font-weight:700;margin-bottom:8px;">🔥 Deflationary Mechanic</h3>
+    <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;">
+      Every trade of every country token automatically funnels <strong style="color:var(--red)">40% of creator fees to buy and permanently burn $CryptoWorldCup</strong>.
+      As the tournament heats up and trading volume explodes, more $CryptoWorldCup is removed from circulation forever —
+      creating increasing scarcity at exactly the moment global attention peaks.
+    </p>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ═══════════════ SOCIAL ═══════════════ -->
+<div style="position:relative;z-index:1;padding:48px 24px;text-align:center;">
+  <div class="section-title text-center">Join the <span>Community</span></div>
+  <div class="divider" style="margin:12px auto 28px;"></div>
+  <div class="social-bar">
+    <a href="#" class="social-btn">𝕏 Follow on X</a>
+    <a href="#" class="social-btn">📊 DexScreener</a>
+    <a href="#" class="social-btn">⚡ Pump.fun</a>
+    <a href="#" class="social-btn">💬 Telegram</a>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-logo"><span class="cwc">Crypto</span>WorldCup ⚽</div>
+  <div class="footer-links">
+    <a href="#tokens">Tokens</a>
+    <a href="#prizes">Prizes</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#how">How It Works</a>
+    <a href="#">Pump.fun</a>
+    <a href="#">DexScreener</a>
+  </div>
+  <div class="footer-disclaimer">
+    ⚠️ <strong>Disclaimer:</strong> CryptoWorldCup is an independent fan project and is not affiliated with, endorsed by,
+    or connected to FIFA, any national football federation, or Pump.fun. Country tokens are meme coins with no intrinsic value.
+    Cryptocurrency trading carries substantial risk of loss. Token prices are highly volatile. Past performance does not
+    guarantee future results. This is not financial advice. All data shown is for informational purposes only and may be delayed.
+    Never invest more than you can afford to lose.
+  </div>
+  <p style="color:var(--muted);font-size:0.75rem;margin-top:16px;">© 2026 CryptoWorldCup · Built on Solana</p>
+</footer>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+
+// ─── TEAM DATA ───────────────────────────────────────────────
+const TEAMS = [
+  // UEFA
+  { name:'France',       flag:'🇫🇷', token:'$FRANCE',    region:'UEFA',     mcap: 2840000, vol: 184000, chg: +12.4 },
+  { name:'Spain',        flag:'🇪🇸', token:'$SPAIN',     region:'UEFA',     mcap: 2210000, vol: 156000, chg: +8.7  },
+  { name:'England',      flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', token:'$ENG',      region:'UEFA',     mcap: 3150000, vol: 201000, chg: +15.2 },
+  { name:'Germany',      flag:'🇩🇪', token:'$GERMANY',   region:'UEFA',     mcap: 1980000, vol: 142000, chg: -3.1  },
+  { name:'Portugal',     flag:'🇵🇹', token:'$POR',       region:'UEFA',     mcap: 2450000, vol: 178000, chg: +9.3  },
+  { name:'Netherlands',  flag:'🇳🇱', token:'$DUTCH',     region:'UEFA',     mcap: 1340000, vol:  98000, chg: +5.8  },
+  { name:'Belgium',      flag:'🇧🇪', token:'$BEL',       region:'UEFA',     mcap:  870000, vol:  67000, chg: -1.4  },
+  { name:'Italy',        flag:'🇮🇹', token:'$AZZURRI',   region:'UEFA',     mcap: 1120000, vol:  89000, chg: +4.2  },
+  { name:'Austria',      flag:'🇦🇹', token:'$AUT',       region:'UEFA',     mcap:  430000, vol:  31000, chg: +2.1  },
+  { name:'Switzerland',  flag:'🇨🇭', token:'$SWISS',     region:'UEFA',     mcap:  520000, vol:  38000, chg: -0.8  },
+  { name:'Denmark',      flag:'🇩🇰', token:'$DEN',       region:'UEFA',     mcap:  610000, vol:  44000, chg: +6.5  },
+  { name:'Serbia',       flag:'🇷🇸', token:'$SRB',       region:'UEFA',     mcap:  290000, vol:  21000, chg: +11.8 },
+  { name:'Hungary',      flag:'🇭🇺', token:'$HUN',       region:'UEFA',     mcap:  270000, vol:  19000, chg: -2.3  },
+  { name:'Turkey',       flag:'🇹🇷', token:'$TUR',       region:'UEFA',     mcap:  490000, vol:  36000, chg: +7.4  },
+  { name:'Croatia',      flag:'🇭🇷', token:'$CRO',       region:'UEFA',     mcap:  680000, vol:  50000, chg: +3.9  },
+  { name:'Scotland',     flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿', token:'$SCO',      region:'UEFA',     mcap:  360000, vol:  26000, chg: +14.1 },
+  // CONMEBOL
+  { name:'Argentina',    flag:'🇦🇷', token:'$ALBICELESTE',region:'CONMEBOL', mcap: 4200000, vol: 312000, chg: +18.6 },
+  { name:'Brazil',       flag:'🇧🇷', token:'$SAMBA',     region:'CONMEBOL', mcap: 3780000, vol: 267000, chg: +11.2 },
+  { name:'Colombia',     flag:'🇨🇴', token:'$COL',       region:'CONMEBOL', mcap:  940000, vol:  71000, chg: +6.3  },
+  { name:'Ecuador',      flag:'🇪🇨', token:'$ECU',       region:'CONMEBOL', mcap:  380000, vol:  28000, chg: -4.7  },
+  { name:'Uruguay',      flag:'🇺🇾', token:'$URU',       region:'CONMEBOL', mcap:  560000, vol:  42000, chg: +3.1  },
+  { name:'Venezuela',    flag:'🇻🇪', token:'$VEN',       region:'CONMEBOL', mcap:  290000, vol:  22000, chg: +9.8  },
+  // CAF
+  { name:'Morocco',      flag:'🇲🇦', token:'$ATLAS',     region:'CAF',      mcap: 1640000, vol: 118000, chg: +22.4 },
+  { name:'Senegal',      flag:'🇸🇳', token:'$SEN',       region:'CAF',      mcap:  520000, vol:  39000, chg: +4.6  },
+  { name:'Egypt',        flag:'🇪🇬', token:'$PHARAOHS',  region:'CAF',      mcap:  470000, vol:  35000, chg: +8.1  },
+  { name:'Nigeria',      flag:'🇳🇬', token:'$NAIJA',     region:'CAF',      mcap:  610000, vol:  46000, chg: +13.7 },
+  { name:'Ivory Coast',  flag:'🇨🇮', token:'$CIV',       region:'CAF',      mcap:  380000, vol:  28000, chg: -1.9  },
+  { name:'South Africa', flag:'🇿🇦', token:'$BAFANA',    region:'CAF',      mcap:  430000, vol:  32000, chg: +5.4  },
+  { name:'DR Congo',     flag:'🇨🇩', token:'$DRC',       region:'CAF',      mcap:  220000, vol:  16000, chg: +2.8  },
+  { name:'Tunisia',      flag:'🇹🇳', token:'$TUN',       region:'CAF',      mcap:  250000, vol:  18000, chg: -3.5  },
+  { name:'Algeria',      flag:'🇩🇿', token:'$ALG',       region:'CAF',      mcap:  270000, vol:  20000, chg: +7.2  },
+  // AFC
+  { name:'Japan',        flag:'🇯🇵', token:'$SAMURAI',   region:'AFC',      mcap: 1820000, vol: 131000, chg: +16.3 },
+  { name:'South Korea',  flag:'🇰🇷', token:'$TAEGUK',    region:'AFC',      mcap: 1240000, vol:  90000, chg: +9.7  },
+  { name:'Australia',    flag:'🇦🇺', token:'$SOCCEROOS', region:'AFC',      mcap:  560000, vol:  41000, chg: +5.1  },
+  { name:'Saudi Arabia', flag:'🇸🇦', token:'$KSA',       region:'AFC',      mcap:  480000, vol:  36000, chg: -2.6  },
+  { name:'Iran',         flag:'🇮🇷', token:'$IRAN',      region:'AFC',      mcap:  310000, vol:  23000, chg: +4.4  },
+  { name:'Qatar',        flag:'🇶🇦', token:'$QAT',       region:'AFC',      mcap:  390000, vol:  29000, chg: +1.9  },
+  { name:'Uzbekistan',   flag:'🇺🇿', token:'$UZB',       region:'AFC',      mcap:  180000, vol:  13000, chg: +12.6 },
+  { name:'Jordan',       flag:'🇯🇴', token:'$JOR',       region:'AFC',      mcap:  160000, vol:  12000, chg: +3.3  },
+  // CONCACAF
+  { name:'USA',          flag:'🇺🇸', token:'$USMNT',     region:'CONCACAF', mcap: 5100000, vol: 380000, chg: +24.8 },
+  { name:'Mexico',       flag:'🇲🇽', token:'$EL_TRI',    region:'CONCACAF', mcap: 2940000, vol: 218000, chg: +13.5 },
+  { name:'Canada',       flag:'🇨🇦', token:'$CANMNT',    region:'CONCACAF', mcap:  920000, vol:  69000, chg: +8.2  },
+  { name:'Panama',       flag:'🇵🇦', token:'$PAN',       region:'CONCACAF', mcap:  280000, vol:  21000, chg: +6.7  },
+  { name:'Honduras',     flag:'🇭🇳', token:'$HON',       region:'CONCACAF', mcap:  240000, vol:  18000, chg: -1.2  },
+  { name:'Jamaica',      flag:'🇯🇲', token:'$REGGAE',    region:'CONCACAF', mcap:  310000, vol:  23000, chg: +18.9 },
+  // OFC + Playoffs
+  { name:'New Zealand',  flag:'🇳🇿', token:'$ALLWHITES', region:'OFC',      mcap:  290000, vol:  22000, chg: +4.8  },
+  { name:'Costa Rica',   flag:'🇨🇷', token:'$TICOS',     region:'CONCACAF', mcap:  260000, vol:  19000, chg: +2.4  },
+  { name:'Paraguay',     flag:'🇵🇾', token:'$PAR',       region:'CONMEBOL', mcap:  230000, vol:  17000, chg: -0.6  },
+];
+
+// ─── SCHEDULE DATA ───────────────────────────────────────────
+const SCHEDULE = [
+  { round:'Opening Match',  date:'June 11, 2026',   home:'🇲🇽', hname:'Mexico',    away:'🇿🇦', aname:'South Africa', venue:'SoFi Stadium, Los Angeles' },
+  { round:'Round of 32',   date:'Jun 28 – Jul 3',   home:'⚽', hname:'TBD',        away:'⚽', aname:'TBD',           venue:'Various USA / CAN / MEX' },
+  { round:'Round of 16',   date:'Jul 4 – Jul 7',    home:'⚽', hname:'TBD',        away:'⚽', aname:'TBD',           venue:'Various USA / CAN / MEX' },
+  { round:'Quarterfinals', date:'Jul 9 – Jul 11',   home:'⚽', hname:'QF 1',       away:'⚽', aname:'QF 2',          venue:'Various USA' },
+  { round:'Semifinals',    date:'Jul 14 – Jul 15',  home:'⚽', hname:'SF 1',       away:'⚽', aname:'SF 2',          venue:'AT&T Stadium / SoFi Stadium' },
+  { round:'🏆 THE FINAL',  date:'July 19, 2026',    home:'🏆', hname:'Champion',   away:'🥈', aname:'Runner-Up',     venue:'MetLife Stadium, East Rutherford NJ' },
+];
+
+// ─── RENDER TICKER ───────────────────────────────────────────
+function renderTicker() {
+  const t = document.getElementById('ticker');
+  const items = [...TEAMS, ...TEAMS].map(tm => {
+    const sign = tm.chg >= 0 ? '+' : '';
+    const cls  = tm.chg >= 0 ? 'up' : 'dn';
+    return `<span class="ticker-item"><span class="flag">${tm.flag}</span>${tm.token} <span class="${cls}">${sign}${tm.chg}%</span></span>`;
+  }).join('');
+  t.innerHTML = items;
+}
+
+// ─── RENDER COUNTRIES ────────────────────────────────────────
+let activeRegion = 'ALL';
+
+function fmt(n) {
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(2) + 'M';
+  if (n >= 1e3) return '$' + (n/1e3).toFixed(0) + 'K';
+  return '$' + n;
+}
+
+function renderCountries(teams) {
+  const grid = document.getElementById('countriesGrid');
+  grid.innerHTML = teams.map(tm => {
+    const sign = tm.chg >= 0 ? '+' : '';
+    const cls  = tm.chg >= 0 ? 'up' : 'dn';
+    return `
+      <div class="country-card">
+        <span class="country-flag">${tm.flag}</span>
+        <div class="country-name">${tm.name}</div>
+        <div class="country-token">${tm.token}</div>
+        <div class="country-mcap">${fmt(tm.mcap)}</div>
+        <span class="country-change ${cls}">${sign}${tm.chg}%</span>
+        <a href="#" class="trade-link">Trade on Pump.fun →</a>
+      </div>`;
+  }).join('');
+}
+
+function filterCountries() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = TEAMS.filter(tm => {
+    const matchRegion = activeRegion === 'ALL' || tm.region === activeRegion;
+    const matchSearch = !q || tm.name.toLowerCase().includes(q) || tm.token.toLowerCase().includes(q);
+    return matchRegion && matchSearch;
+  });
+  renderCountries(filtered);
+}
+
+function filterRegion(region, btn) {
+  activeRegion = region;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterCountries();
+}
+
+// ─── RENDER SCHEDULE ─────────────────────────────────────────
+function renderSchedule() {
+  const g = document.getElementById('scheduleGrid');
+  g.innerHTML = SCHEDULE.map(m => `
+    <div class="match-card">
+      <div class="match-date">📅 ${m.date} &nbsp;·&nbsp; ${m.round}</div>
+      <div class="match-teams">
+        <div class="match-team"><span class="mflag">${m.home}</span><span class="mname">${m.hname}</span></div>
+        <div class="match-vs">VS</div>
+        <div class="match-team"><span class="mflag">${m.away}</span><span class="mname">${m.aname}</span></div>
+      </div>
+      <div class="match-venue">📍 ${m.venue}</div>
+    </div>`).join('');
+}
+
+// ─── COUNTDOWN ───────────────────────────────────────────────
+function updateCountdown() {
+  const target = new Date('2026-06-11T20:00:00-07:00'); // 8pm PT
+  const now    = new Date();
+  const diff   = target - now;
+  if (diff <= 0) { document.getElementById('countdown').innerHTML = '<div class="cd-unit"><div class="cd-num">LIVE</div><div class="cd-label">Now</div></div>'; return; }
+  const days    = Math.floor(diff / 86400000);
+  const hours   = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000)  / 60000);
+  const seconds = Math.floor((diff % 60000)    / 1000);
+  document.getElementById('countdown').innerHTML = [
+    [days,'Days'],[hours,'Hours'],[minutes,'Mins'],[seconds,'Secs']
+  ].map(([n,l]) => `<div class="cd-unit"><div class="cd-num">${String(n).padStart(2,'0')}</div><div class="cd-label">${l}</div></div>`).join('');
+}
+
+// ─── MOCK HUB STATS ──────────────────────────────────────────
+function updateHubStats() {
+  document.getElementById('hub-mcap').textContent  = '$' + (12.4 + Math.random()*0.4 - 0.2).toFixed(2) + 'M';
+  document.getElementById('hub-vol').textContent   = '$' + (2.1  + Math.random()*0.1 - 0.05).toFixed(2) + 'M';
+  document.getElementById('hub-burned').textContent= (48.3 + Math.random()*0.2).toFixed(1) + 'B tokens';
+  document.getElementById('hub-price').textContent = '$0.000' + (124 + Math.floor(Math.random()*5));
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+renderTicker();
+renderCountries(TEAMS);
+renderSchedule();
+updateCountdown();
+updateHubStats();
+setInterval(updateCountdown, 1000);
+setInterval(updateHubStats, 30000);
+
+</script>
+</body>
+</html>
